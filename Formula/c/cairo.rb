@@ -21,6 +21,12 @@ class Cairo < Formula
     sha256               x86_64_linux:  "3d852e0bcef8e7bf1f4e5b9defa709da64a2dc2dcef4c35d177cebdbf552e65b"
   end
 
+  patch do
+    url "https://gitlab.freedesktop.org/cairo/cairo/-/commit/04656d7450e229622546fd2b11496aa58c44181d.patch?full_index=1"
+    sha256 "953c025a82065d7a104960edfa4910abce4f9aa386f07122c28c52e163e18273"
+    resolves "OSV-2023-298"
+  end
+
   depends_on "meson" => :build
   depends_on "ninja" => :build
   depends_on "pkgconf" => [:build, :test]

@@ -22,6 +22,12 @@ class Libsndfile < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:  "b40061adc0ea00923ea38c2c472eccc172e702398c2ddd3c705bf0dd6b16cbed"
   end
 
+  patch do
+    url "https://github.com/libsndfile/libsndfile/commit/9a829113c88a51e57c1e46473e90609e4b7df151.patch?full_index=1"
+    sha256 "1b1999fe3084a7d7119587ebc4b3e07a23c077eb269af04582da604ba069eb86"
+    resolves "CVE-2026-37555"
+  end
+
   depends_on "cmake" => :build
   depends_on "flac"
   depends_on "lame"
