@@ -16,6 +16,12 @@ class Openjpeg < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:  "ea1906cdeecd5edc87703596cc084dc305834b030af3847a8520f9eb8566eb1e"
   end
 
+  patch do
+    url "https://github.com/uclouvain/openjpeg/commit/d33cbecc148d3affcdf403211fddc2cc5d442379.patch?full_index=1"
+    sha256 "40648d63bfbb0f6c3a41cb9425ac48c396772c3527fff4b2979b07f42aaea6b8"
+    resolves "OSV-2025-219"
+  end
+
   depends_on "cmake" => :build
   depends_on "doxygen" => :build
   depends_on "libpng"
